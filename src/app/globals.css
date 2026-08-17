@@ -3,6 +3,19 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Brand scale derived from primary #8D652E (warm bronze/gold) */
+  --color-primary-50: hsl(35 60% 97%);
+  --color-primary-100: hsl(35 58% 93%);
+  --color-primary-200: hsl(35 55% 85%);
+  --color-primary-300: hsl(35 52% 74%);
+  --color-primary-400: hsl(35 50% 60%);
+  --color-primary-500: hsl(35 51% 47%);
+  --color-primary-600: #8d652e;
+  --color-primary-700: hsl(35 53% 29%);
+  --color-primary-800: hsl(35 55% 23%);
+  --color-primary-900: hsl(35 57% 18%);
+  --color-primary-950: hsl(35 60% 10%);
 }
 
 @theme inline {
@@ -10,6 +23,18 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-primary-50: var(--color-primary-50);
+  --color-primary-100: var(--color-primary-100);
+  --color-primary-200: var(--color-primary-200);
+  --color-primary-300: var(--color-primary-300);
+  --color-primary-400: var(--color-primary-400);
+  --color-primary-500: var(--color-primary-500);
+  --color-primary-600: var(--color-primary-600);
+  --color-primary-700: var(--color-primary-700);
+  --color-primary-800: var(--color-primary-800);
+  --color-primary-900: var(--color-primary-900);
+  --color-primary-950: var(--color-primary-950);
 }
 
 @media (prefers-color-scheme: dark) {
