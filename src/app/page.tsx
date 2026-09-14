@@ -33,7 +33,7 @@ export default function Home() {
           Mengenal Kalurahan Girisekar
         </h2>
         <div className="aspect-video overflow-hidden rounded-xl bg-black/5">
-          <video className="h-full w-full" src="/video/latest.mov" controls />
+          <video className="h-full w-full" src="/video/latest.mp4" controls />
         </div>
       </section>
 
