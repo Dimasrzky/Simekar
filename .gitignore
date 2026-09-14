@@ -40,5 +40,4 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# media besar — rencana pindah ke Supabase Storage (lihat README)
 /public/video/

@@ -7,8 +7,6 @@ import { useState } from "react";
 const NAV_ITEMS = [
   { href: "/", label: "Beranda" },
   { href: "/padukuhan", label: "Padukuhan" },
-  { href: "/berita", label: "Berita Desa" },
-  { href: "/harga-pangan", label: "Harga Pangan" },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -50,28 +48,37 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md text-primary-800 sm:hidden"
+          className="relative inline-flex h-9 w-9 items-center justify-center rounded-md text-primary-800 sm:hidden"
           aria-label={open ? "Tutup menu" : "Buka menu"}
           aria-expanded={open}
           onClick={() => setOpen((prev) => !prev)}
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-6 w-6"
-          >
-            {open ? <path d="M6 6l12 12M18 6l-12 12" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
+          <span className="relative block h-4 w-5">
+            <span
+              className={`absolute left-0 top-0 h-0.5 w-5 bg-current transition-transform duration-300 ${
+                open ? "translate-y-[7px] rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`absolute left-0 top-1/2 h-0.5 w-5 -translate-y-1/2 bg-current transition-opacity duration-300 ${
+                open ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <span
+              className={`absolute bottom-0 left-0 h-0.5 w-5 bg-current transition-transform duration-300 ${
+                open ? "-translate-y-[7px] -rotate-45" : ""
+              }`}
+            />
+          </span>
         </button>
       </div>
 
-      {open && (
-        <nav className="flex flex-col border-t border-primary-100 px-6 py-4 sm:hidden">
+      <nav
+        className={`overflow-hidden transition-[max-height] duration-300 ease-in-out sm:hidden ${
+          open ? "max-h-60 border-t border-primary-100" : "max-h-0"
+        }`}
+      >
+        <div className="flex flex-col gap-1 px-6 py-4">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.href}
@@ -85,8 +92,8 @@ export default function Navbar() {
               {item.label}
             </Link>
           ))}
-        </nav>
-      )}
+        </div>
+      </nav>
     </header>
   );
 }
